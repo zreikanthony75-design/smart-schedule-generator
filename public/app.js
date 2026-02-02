@@ -203,13 +203,7 @@ class ScheduleGenerator {
             planEl.textContent = this.user.subscription_status === 'premium' ? 'Premium' : 'Free';
             planEl.classList.toggle('premium', this.user.subscription_status === 'premium');
 
-            // Show/hide upgrade banner
-            if (this.user.subscription_status !== 'premium') {
-                this.upgradeBanner.classList.remove('hidden');
-                this.fetchPaymentStatus();
-            } else {
-                this.upgradeBanner.classList.add('hidden');
-            }
+            // App is free - no upgrade needed!
         } else {
             this.authButtons.classList.remove('hidden');
             this.userMenu.classList.add('hidden');
@@ -334,11 +328,6 @@ class ScheduleGenerator {
             const data = await response.json();
 
             if (!response.ok) {
-                if (data.upgrade_required) {
-                    this.showToast('Free limit reached. Please upgrade to continue!', true);
-                    this.upgradeBanner.classList.remove('hidden');
-                    return;
-                }
                 throw new Error(data.error || 'Failed to generate schedule');
             }
 

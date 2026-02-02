@@ -214,17 +214,10 @@ app.post('/api/schedule/generate', optionalAuth, async (req, res) => {
             return res.status(400).json({ error: 'Plans are required' });
         }
 
-        // Check user limits
+        // Get user if logged in (no limits - app is free!)
         let user = null;
         if (req.user) {
             user = db.users.find(u => u.id === req.user.id);
-
-            if (user && user.subscription_status === 'free' && user.schedules_generated >= 5) {
-                return res.status(403).json({
-                    error: 'Free limit reached. Please upgrade to premium for unlimited schedule generations.',
-                    upgrade_required: true
-                });
-            }
         }
 
         // Generate schedule using OpenAI
