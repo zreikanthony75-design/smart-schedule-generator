@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Schedule Generator</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="AI-powered daily planning assistant that creates optimized schedules">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="SmartSchedule">
+    
+    <!-- Manifest & Icons -->
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32x32.png">
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">📅</span>
+                <h1>Smart Schedule</h1>
+            </div>
+            <p class="tagline">AI-powered daily planning assistant</p>
+            
+            <!-- Auth Buttons -->
+            <div id="authButtons" class="auth-buttons">
+                <button id="loginBtn" class="btn-outline">Log In</button>
+                <button id="signupBtn" class="btn-primary-sm">Sign Up Free</button>
+            </div>
+            
+            <!-- User Menu (shown when logged in) -->
+            <div id="userMenu" class="user-menu hidden">
+                <span id="userName" class="user-name"></span>
+                <span id="userPlan" class="user-plan">Free</span>
+                <button id="logoutBtn" class="btn-outline-sm">Log Out</button>
+            </div>
+        </header>
+
+        <!-- Upgrade Banner -->
+        <div id="upgradeBanner" class="upgrade-banner hidden">
+            <span>🚀 <strong id="schedulesRemaining">5</strong> free schedules remaining</span>
+            <button id="upgradeBtn" class="btn-upgrade">Upgrade to Premium - $4.99/mo</button>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="card">
+                    <h2>What are your plans for today?</h2>
+                    <p class="helper-text">Tell me what you need to accomplish, and I'll create an optimized schedule for you.</p>
+                    
+                    <div class="input-group">
+                        <textarea 
+                            id="plansInput" 
+                            placeholder="Example: I need to finish my homework, go to the gym, attend a meeting at 2pm, buy groceries, and study for my exam..."
+                            rows="5"
+                        ></textarea>
+                    </div>
+
+                    <!-- Settings -->
+                    <div class="settings-group">
+                        <div class="setting">
+                            <label for="startTime">Day starts at:</label>
+                            <input type="time" id="startTime" value="08:00">
+                        </div>
+                        <div class="setting">
+                            <label for="endTime">Day ends at:</label>
+                            <input type="time" id="endTime" value="22:00">
+                        </div>
+                        <div class="setting">
+                            <label for="breakFrequency">Break every:</label>
+                            <select id="breakFrequency">
+                                <option value="60">1 hour</option>
+                                <option value="90" selected>1.5 hours</option>
+                                <option value="120">2 hours</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button id="generateBtn" class="btn-primary">
+                        <span class="btn-icon">✨</span>
+                        Generate My Schedule
+                    </button>
+                </div>
+            </section>
+
+            <!-- Loading State -->
+            <section id="loadingSection" class="loading-section hidden">
+                <div class="loader">
+                    <div class="spinner"></div>
+                    <p>Creating your optimized schedule...</p>
+                </div>
+            </section>
+
+            <!-- Schedule Output Section -->
+            <section id="scheduleSection" class="schedule-section hidden">
+                <div class="card">
+                    <div class="schedule-header">
+                        <h2>Your Schedule for Today</h2>
+                        <div class="schedule-actions">
+                            <button id="enableReminders" class="btn-secondary">
+                                <span>🔔</span> Enable Reminders
+                            </button>
+                            <button id="exportPdf" class="btn-secondary">
+                                <span>📄</span> Export PDF
+                            </button>
+                            <button id="exportCalendar" class="btn-secondary">
+                                <span>📅</span> Export to Calendar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="scheduleTimeline" class="timeline">
+                        <!-- Schedule items will be inserted here -->
+                    </div>
+
+                    <div class="schedule-summary" id="scheduleSummary">
+                        <!-- Summary will be inserted here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Smart Schedule Generator &copy; 2026 | Powered by AI</p>
+        </footer>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            
+            <div id="loginForm" class="auth-form">
+                <h2>Welcome Back</h2>
+                <p>Log in to save your schedules and access premium features.</p>
+                
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="you@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Your password">
+                </div>
+                
+                <button id="loginSubmit" class="btn-primary">Log In</button>
+                
+                <p class="auth-switch">
+                    Don't have an account? <a href="#" id="showSignup">Sign up free</a>
+                </p>
+            </div>
+            
+            <div id="signupForm" class="auth-form hidden">
+                <h2>Create Your Account</h2>
+                <p>Start organizing your day with AI-powered scheduling.</p>
+                
+                <div class="form-group">
+                    <label for="signupName">Name</label>
+                    <input type="text" id="signupName" placeholder="Your name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" placeholder="you@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" placeholder="Create a password (min 6 characters)">
+                </div>
+                
+                <button id="signupSubmit" class="btn-primary">Create Account</button>
+                
+                <p class="auth-switch">
+                    Already have an account? <a href="#" id="showLogin">Log in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">
+        <span class="toast-icon">✓</span>
+        <span class="toast-message"></span>
+    </div>
+
+    <!-- Install PWA Prompt -->
+    <div id="installPrompt" class="install-prompt hidden">
+        <span>📱 Install this app on your device for quick access!</span>
+        <button id="installBtn" class="btn-install">Install</button>
+        <button id="dismissInstall" class="btn-dismiss">&times;</button>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+APP ICONS NEEDED
+================
+
+You need to create app icons in the following sizes:
+- icon-72x72.png
+- icon-96x96.png
+- icon-128x128.png
+- icon-144x144.png
+- icon-152x152.png
+- icon-192x192.png
+- icon-384x384.png
+- icon-512x512.png
+
+FREE TOOLS TO CREATE ICONS:
+---------------------------
+1. Canva (https://www.canva.com) - Free, easy to use
+2. Figma (https://www.figma.com) - Free, professional
+3. PWA Asset Generator (https://www.pwabuilder.com/imageGenerator) - Auto-generates all sizes
+
+QUICK OPTION:
+-------------
+1. Create one 512x512 icon
+2. Use https://www.pwabuilder.com/imageGenerator to generate all sizes
+3. Download and place them in this folder
+
+The icon should represent your app - a calendar or schedule-related design works well!
